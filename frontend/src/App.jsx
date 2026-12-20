@@ -28,7 +28,8 @@ function App() {
   const [content, setContent] = useState("");
   const [image, setImage] = useState("");
   const [comments, setComments] = useState({});
-  const [theme, setTheme] = useState("system");
+  const [theme, setTheme] = useState(
+  localStorage.getItem("theme") || "system");
   const [imageFile, setImageFile] = useState(null);
 
   async function handleAuth(e) {
@@ -113,6 +114,16 @@ function App() {
       fetchPosts();
     }
   }, [token]);
+
+  useEffect(() => {
+    if (theme === "system") {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = theme;
+    }
+
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   // Create Post
 async function handlePost() {
