@@ -8,7 +8,7 @@ import {
 
 import "./App.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://threew-social-connect.onrender.com/api";
 
 function App() {
   const [user, setUser] = useState(
